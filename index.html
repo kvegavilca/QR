@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Generador de Código QR</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    input {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    #qrcode {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Generador de Código QR</h1>
+  <input id="text" type="text" placeholder="Ingresa el enlace o texto" />
+  <button onclick="generateQR()">Generar QR</button>
+
+  <div id="qrcode"></div>
+
+  <!-- Librería QRCode.js -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+  <script>
+    let qr;
+
+    function generateQR() {
+      const text = document.getElementById("text").value.trim();
+      if (!text) {
+        alert("Por favor ingresa un texto o enlace.");
+        return;
+      }
+
+      // Si ya hay un QR generado, lo limpiamos
+      if (qr) {
+        document.getElementById("qrcode").innerHTML = "";
+      }
+
+      qr = new QRCode(document.getElementById("qrcode"), {
+        text: text,
+        width: 256,
+        height: 256,
+        colorDark : "#000000",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+      });
+    }
+  </script>
+</body>
+</html>
